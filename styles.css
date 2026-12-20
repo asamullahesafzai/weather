@@ -1,4 +1,4 @@
-:root {
+﻿:root {
   --ink: #17332d;
   --muted: #6f827b;
   --line: #d9e4de;
@@ -36,7 +36,11 @@ h1 em { color: #6e9d80; font-style: normal; }
 .search input { min-width: 0; flex: 1; border: 0; outline: 0; color: var(--ink); background: transparent; font-size: 14px; }
 .search button { border: 0; border-radius: 3px; padding: 10px 17px; color: #fff; background: var(--ink); cursor: pointer; font-size: 12px; font-weight: 700; }
 .search button:hover { background: #315648; }
-.search-hint { margin: 10px 0 0 16px; color: #9aaba4; font-size: 11px; }
+.search-hint { margin: 10px 0 0 16px; color: #9aaba4; font-size: 11px; min-height: 1.2em; }
+.search-hint.error { color: #c45d4c; }
+.location-sub { margin: 4px 0 0; color: #6e917d; font-size: 11px; }
+body.loading .current-card { opacity: .72; }
+.search button:disabled, .location-button:disabled { opacity: .6; cursor: wait; }
 .current-card { min-height: 390px; padding: 37px 40px 27px; border-radius: 3px; color: var(--ink); background: var(--mint); box-shadow: var(--shadow); position: relative; overflow: hidden; }
 .current-card::after { content: ''; position: absolute; width: 260px; height: 260px; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; right: -90px; bottom: -110px; box-shadow: 0 0 0 28px rgba(255,255,255,.12), 0 0 0 56px rgba(255,255,255,.08); }
 .card-top, .card-footer { display: flex; justify-content: space-between; align-items: flex-start; position: relative; z-index: 1; }
@@ -83,3 +87,4 @@ h1 em { color: #6e9d80; font-style: normal; }
 footer { display: flex; justify-content: space-between; padding: 20px 4.5% 0; border-top: 1px solid var(--line); color: #9aaba4; font-size: 10px; letter-spacing: .2px; }
 body.quiet { --paper: #f4f5f3; --mint: #e1e5e1; --mint-deep: #aab8af; --yellow: #c5a66b; }
 @media (max-width: 760px) { .app-shell { padding: 0 20px 25px; } .topbar { height: 72px; } .nav-links { display: none; } .hero { display: block; padding: 58px 0 70px; } h1 { font-size: 62px; letter-spacing: -3.5px; } .hero-intro { font-size: 14px; } .current-card { margin-top: 48px; min-height: 360px; padding: 29px 27px 22px; } .temperature { font-size: 92px; } .content-section, .details-section { padding: 0 0 65px; } .section-heading h2 { font-size: 30px; } .forecast-grid { display: flex; overflow-x: auto; margin-right: -20px; padding-right: 20px; padding-bottom: 8px; scrollbar-width: none; } .forecast-grid::-webkit-scrollbar { display: none; } .forecast-day { min-width: 106px; } .details-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } .detail-card { min-height: 166px; padding: 18px; } footer { padding: 20px 0 0; gap: 15px; line-height: 1.5; } }
+

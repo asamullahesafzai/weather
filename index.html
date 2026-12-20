@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -13,48 +13,48 @@
 <body>
   <main class="app-shell">
     <nav class="topbar" aria-label="Main navigation">
-      <a class="brand" href="#top" aria-label="Atmos home"><span class="brand-mark">✦</span><span>atmos</span></a>
+      <a class="brand" href="#top" aria-label="Atmos home"><span class="brand-mark" aria-hidden="true">&#9788;</span><span>atmos</span></a>
       <div class="nav-links"><a class="active" href="#forecast">Forecast</a><a href="#details">Details</a><a href="#about">About</a></div>
-      <button class="icon-button" id="themeButton" aria-label="Toggle quiet mode" title="Toggle quiet mode">◐</button>
+      <button class="icon-button" id="themeButton" aria-label="Toggle quiet mode" title="Toggle quiet mode">&#9681;</button>
     </nav>
 
     <section class="hero" id="top">
       <div class="hero-copy">
         <div class="eyebrow"><span class="live-dot"></span> Live conditions</div>
         <h1>Weather,<br><em>with feeling.</em></h1>
-        <p class="hero-intro">A calmer way to read the sky. Focused forecasts for where you are and where you're going.</p>
+        <p class="hero-intro">A calmer way to read the sky. Real-time forecasts for where you are and where you're going.</p>
         <form class="search" id="searchForm">
-          <span aria-hidden="true">⌕</span>
+          <span aria-hidden="true">&#9906;</span>
           <input id="cityInput" type="search" placeholder="Search a city" autocomplete="off" aria-label="Search a city">
           <button type="submit">Go</button>
         </form>
         <p class="search-hint" id="searchHint">Try London, Tokyo, or San Francisco</p>
       </div>
       <div class="current-card" aria-live="polite">
-        <div class="card-top"><div><p class="location-label">CURRENTLY IN</p><h2 id="cityName">Copenhagen</h2></div><span class="weather-glyph" id="currentGlyph">☀</span></div>
-        <div class="temperature"><span id="temperature">18</span><sup>°<span id="unitLabel">C</span></sup></div>
-        <p class="condition" id="condition">Mostly sunny</p>
-        <div class="range"><span>H 21°</span><span>L 13°</span></div>
-        <div class="card-footer"><span id="updatedLabel">Updated just now</span><button class="location-button" id="locationButton" title="Use current location">◎ Use my location</button></div>
+        <div class="card-top"><div><p class="location-label">CURRENTLY IN</p><h2 id="cityName">—</h2><p class="location-sub" id="locationSub">Search for a city to begin</p></div><span class="weather-glyph" id="currentGlyph" aria-hidden="true">☀</span></div>
+        <div class="temperature"><span id="temperature">--</span><sup>&deg;<span id="unitLabel">C</span></sup></div>
+        <p class="condition" id="condition">Loading...</p>
+        <div class="range"><span>H <span id="highTemp">--</span></span><span>L <span id="lowTemp">--</span></span></div>
+        <div class="card-footer"><span id="updatedLabel">Waiting for data</span><button class="location-button" id="locationButton" title="Use current location" type="button">&#8982; Use my location</button></div>
       </div>
     </section>
 
     <section class="content-section" id="forecast">
-      <div class="section-heading"><div><p class="section-kicker">YOUR WEEK AHEAD</p><h2>Forecast</h2></div><div class="unit-toggle" role="group" aria-label="Temperature unit"><button class="selected" data-unit="C">°C</button><button data-unit="F">°F</button></div></div>
+      <div class="section-heading"><div><p class="section-kicker">YOUR WEEK AHEAD</p><h2>Forecast</h2></div><div class="unit-toggle" role="group" aria-label="Temperature unit"><button class="selected" data-unit="C" type="button">&deg;C</button><button data-unit="F" type="button">&deg;F</button></div></div>
       <div class="forecast-grid" id="forecastGrid"></div>
     </section>
 
     <section class="details-section" id="details">
-      <div class="section-heading"><div><p class="section-kicker">READ THE SKY</p><h2>Today's details</h2></div><span class="date-label">Thursday, 22 August</span></div>
+      <div class="section-heading"><div><p class="section-kicker">READ THE SKY</p><h2>Today's details</h2></div><span class="date-label" id="dateLabel">—</span></div>
       <div class="details-grid">
-        <article class="detail-card sunrise-card"><div class="detail-icon">↗</div><p>Sunrise</p><strong>05:42</strong><div class="progress"><span style="width: 34%"></span></div><small>Sunset 20:53</small></article>
-        <article class="detail-card"><div class="detail-icon">♧</div><p>Humidity</p><strong>64<span>%</span></strong><small>Comfortable</small></article>
-        <article class="detail-card"><div class="detail-icon">≋</div><p>Wind</p><strong>12<span> km/h</span></strong><small>From the west</small></article>
-        <article class="detail-card"><div class="detail-icon">◌</div><p>Visibility</p><strong>18<span> km</span></strong><small>Crystal clear</small></article>
+        <article class="detail-card sunrise-card"><div class="detail-icon" aria-hidden="true">&#9788;</div><p>Sunrise</p><strong id="sunriseValue">--:--</strong><div class="progress" aria-hidden="true"><span id="sunProgress" style="width: 0%"></span></div><small>Sunset <span id="sunsetValue">--:--</span></small></article>
+        <article class="detail-card"><div class="detail-icon" aria-hidden="true">&#8767;</div><p>Humidity</p><strong><span id="humidityValue">--</span><span>%</span></strong><small id="humidityNote">--</small></article>
+        <article class="detail-card"><div class="detail-icon" aria-hidden="true">&#10148;</div><p>Wind</p><strong><span id="windValue">--</span><span> km/h</span></strong><small id="windNote">--</small></article>
+        <article class="detail-card"><div class="detail-icon" aria-hidden="true">&#9673;</div><p>Visibility</p><strong><span id="visibilityValue">--</span><span> km</span></strong><small id="visibilityNote">--</small></article>
       </div>
     </section>
 
-    <footer id="about"><span>atmos / simple weather for a complicated world</span><span>Data refreshed 2 min ago</span></footer>
+    <footer id="about"><span>atmos / simple weather for a complicated world</span><span id="footerMeta">Data from Open-Meteo</span></footer>
   </main>
   <script src="app.js"></script>
 </body>
